@@ -18,6 +18,9 @@ Proyek ini merupakan hasil Final Task Rakamin Academy x Kimia Farma (Big Data An
 ## Struktur Repository
 ```
 ├── README.md
+├── images/
+│   ├── dashboard.png
+│   └── dashboard.pdf
 └── sql/
     ├── 01_create_final_task_dataset.sql
     └── 02_validasi.sql
@@ -77,7 +80,15 @@ Untuk memastikan hitungannya benar, dilakukan beberapa pengecekan:
 | `rating_transaksi` | Penilaian konsumen terhadap transaksi |
 
 ## Dashboard
-Dashboard Looker Studio: https://datastudio.google.com/reporting/99712dc1-d587-4931-8493-8161c71e3c79
+
+Dashboard dibuat di Looker Studio dan terhubung ke tabel `final_task_dataset`.
+
+![Dashboard Kimia Farma Performance Analytics](images/dashboard.png)
+
+- Dashboard Looker Studio: https://datastudio.google.com/reporting/99712dc1-d587-4931-8493-8161c71e3c79
+- [Unduh PDF dashboard](images/dashboard.pdf)
+
+Catatan: tabel di BigQuery Sandbox memiliki masa berlaku, sehingga dashboard live bisa kosong setelah tabel kedaluwarsa. Screenshot dan PDF di atas menjadi dokumentasi hasil analisisnya.
 
 ## Author
 Nita Rahmawati
