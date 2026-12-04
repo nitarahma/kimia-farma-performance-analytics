@@ -1,13 +1,13 @@
 -- =====================================================================
 -- Project   : Kimia Farma Performance Analytics 2020-2023
--- File      : 01_create_tabel_analisa.sql
--- Tujuan    : Membuat tabel analisa dari agregasi 4 tabel sumber
--- Sumber    : kf_final_transaction, kf_kantor_cabang, kf_product
+-- File      : 01_create_final_task_dataset.sql
+-- Tujuan    : Membuat tabel analisa dari agregasi tabel transaksi, cabang, dan produk
+-- Sumber    : kf_final_transaction (tabel utama), kf_kantor_cabang, kf_product
 --             (kf_inventory diimpor sesuai ketentuan, tidak dipakai di tabel ini)
--- Output    : kimia_farma.kf_tabel_analisa
+-- Output    : kimia_farma.final_task_dataset
 -- =====================================================================
 
-CREATE OR REPLACE TABLE `rakamin-kf-analytics-514117.kimia_farma.kf_tabel_analisa` AS
+CREATE OR REPLACE TABLE `rakamin-kf-analytics-514117.kimia_farma.final_task_dataset` AS
 SELECT
   t.transaction_id,
   t.date,
@@ -46,6 +46,7 @@ SELECT
 
   t.rating AS rating_transaksi            -- rating konsumen terhadap transaksi
 FROM `rakamin-kf-analytics-514117.kimia_farma.kf_final_transaction` t
+-- LEFT JOIN: semua transaksi tetap masuk meskipun data cabang/produk tidak ditemukan
 LEFT JOIN `rakamin-kf-analytics-514117.kimia_farma.kf_kantor_cabang` c
   ON t.branch_id = c.branch_id
 LEFT JOIN `rakamin-kf-analytics-514117.kimia_farma.kf_product` p
